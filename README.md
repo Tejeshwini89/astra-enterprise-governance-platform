@@ -132,6 +132,6 @@ This project has helped me gain practical experience with:
 
 - ServiceNow Certified System Administrator (CSA)
 - ServiceNow Certified Application Developer (CAD)
-- B.Tech – Robotics and Artificial Intelligence
+- B.Tech – Artificial Intelligence and Robotics
 
 This repository is an active learning project and will continue to evolve as new features are implemented.
