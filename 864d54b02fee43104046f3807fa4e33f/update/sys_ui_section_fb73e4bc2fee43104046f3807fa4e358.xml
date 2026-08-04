@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="" section_id="fb73e4bc2fee43104046f3807fa4e358" sys_domain="global" table="x_2187956_astra_project" version="3" view="">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>number</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-04 07:41:04</sys_created_on>
+            <sys_id>de1674f42fa283104046f3807fa4e3d7</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_2187956_astra_project" sys_domain="global" view="Default view">fb73e4bc2fee43104046f3807fa4e358</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-04 07:41:04</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>project_name</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-04 07:41:04</sys_created_on>
+            <sys_id>d21674f42fa283104046f3807fa4e3d9</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_2187956_astra_project" sys_domain="global" view="Default view">fb73e4bc2fee43104046f3807fa4e358</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-04 07:41:04</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>description</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-04 07:41:04</sys_created_on>
+            <sys_id>9e1674f42fa283104046f3807fa4e3d9</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_2187956_astra_project" sys_domain="global" view="Default view">fb73e4bc2fee43104046f3807fa4e358</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-04 07:41:04</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption/>
+            <header>false</header>
+            <name>x_2187956_astra_project</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-08-04 06:19:47</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>fb73e4bc2fee43104046f3807fa4e358</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_2187956_astra_project</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Astra" source="x_2187956_astra">864d54b02fee43104046f3807fa4e33f</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Astra">864d54b02fee43104046f3807fa4e33f</sys_scope>
+            <sys_update_name>sys_ui_section_fb73e4bc2fee43104046f3807fa4e358</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-08-04 06:19:47</sys_updated_on>
+            <sys_user/>
+            <title>true</title>
+            <view display_value="Default view" name="NULL">Default view</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

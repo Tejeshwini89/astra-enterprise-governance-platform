@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="848628b42f2283104046f3807fa4e3ce" label="Quality Scan" max_length="40" name="x_2187956_astra_quality_scan" type="collection">
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element choice="2" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Pending" sequence="0" value="pending"/>
+                <element inactive_on_update="false" label="Completed" sequence="2" value="completed"/>
+                <element inactive_on_update="false" label="Running" sequence="1" value="running"/>
+                <element inactive_on_update="false" label="Failed" sequence="3" value="failed"/>
+            </choice>
+        </element>
+        <element label="Scan Name" max_length="100" name="scan_name" type="string"/>
+        <element label="Scan Date" max_length="40" name="scan_date" type="glide_date_time"/>
+        <element label="Overall Score" max_length="40" name="overall_score" type="integer"/>
+        <element label="Application" max_length="32" name="application" reference="x_2187956_astra_application" type="reference"/>
+        <index name="index">
+            <element name="application"/>
+        </index>
+    </element>
+</database>

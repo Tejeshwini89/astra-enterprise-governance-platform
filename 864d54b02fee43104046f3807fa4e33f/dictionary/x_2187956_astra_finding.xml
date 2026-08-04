@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="44e6a4f42f2283104046f3807fa4e339" label="Finding" max_length="40" name="x_2187956_astra_finding" type="collection">
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element label="Finding Title" max_length="150" name="finding_title" type="string"/>
+        <element choice="2" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Resolved" sequence="2" value="resolved"/>
+                <element inactive_on_update="false" label="Open" sequence="0" value="open"/>
+                <element inactive_on_update="false" label="Closed" sequence="3" value="closed"/>
+                <element inactive_on_update="false" label="In Progress" sequence="1" value="in_progress"/>
+            </choice>
+        </element>
+        <element label="Quality Scan" max_length="32" name="quality_scan" reference="x_2187956_astra_quality_scan" type="reference"/>
+        <element choice="2" label="Category" max_length="40" name="category" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Configuration" sequence="4" value="configuration"/>
+                <element inactive_on_update="false" label="Maintainability" sequence="2" value="maintainability"/>
+                <element inactive_on_update="false" label="Best Practice" sequence="3" value="best_practice"/>
+                <element inactive_on_update="false" label="Performance" sequence="1" value="performance"/>
+                <element inactive_on_update="false" label="Security" sequence="0" value="security"/>
+            </choice>
+        </element>
+        <element choice="2" label="Severity" max_length="40" name="severity" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Low" sequence="3" value="low"/>
+                <element inactive_on_update="false" label="High" sequence="1" value="high"/>
+                <element inactive_on_update="false" label="Critical" sequence="0" value="critical"/>
+                <element inactive_on_update="false" label="Medium" sequence="2" value="medium"/>
+            </choice>
+        </element>
+        <index name="index">
+            <element name="quality_scan"/>
+        </index>
+    </element>
+</database>

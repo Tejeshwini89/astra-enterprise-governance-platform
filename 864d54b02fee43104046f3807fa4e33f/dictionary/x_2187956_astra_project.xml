@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="1273e0302f2283104046f3807fa4e3cf" label="Project" max_length="40" name="x_2187956_astra_project" type="collection">
+        <element label="Project Name" max_length="100" name="project_name" type="string"/>
+        <element label="Description" max_length="255" name="description" type="string"/>
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+    </element>
+</database>

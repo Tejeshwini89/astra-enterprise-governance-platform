@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="9037e0382f2283104046f3807fa4e340" label="Recommendation" max_length="40" name="x_2187956_astra_recommendation" type="collection">
+        <element choice="2" label="Priority" max_length="40" name="priority" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Low" sequence="3" value="low"/>
+                <element inactive_on_update="false" label="High" sequence="1" value="high"/>
+                <element inactive_on_update="false" label="Critical" sequence="0" value="critical"/>
+                <element inactive_on_update="false" label="Medium" sequence="2" value="medium"/>
+            </choice>
+        </element>
+        <element label="Recommendation Title" max_length="150" name="recommendation_title" type="string"/>
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element choice="2" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Approved" sequence="1" value="approved"/>
+                <element inactive_on_update="false" label="Pending" sequence="0" value="pending"/>
+                <element inactive_on_update="false" label="Implemented" sequence="2" value="implemented"/>
+            </choice>
+        </element>
+        <element label="Finding" max_length="32" name="finding" reference="x_2187956_astra_finding" type="reference"/>
+        <index name="index">
+            <element name="finding"/>
+        </index>
+    </element>
+</database>
