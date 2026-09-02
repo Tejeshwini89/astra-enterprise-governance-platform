@@ -1,137 +1,293 @@
-# astra-enterprise-governance-platform
-Enterprise Application Quality &amp; Governance Platform built on ServiceNow.
-# ASTRA
+# ASTRA — Enterprise Application Governance Platform
 
-ASTRA is a ServiceNow application that I started building to understand how enterprise applications can be designed, governed, and improved throughout their lifecycle.
+**ASTRA (Application, Service & Technical Risk Analyzer)** is a custom scoped ServiceNow application for assessing enterprise applications, calculating a governance quality score, tracking findings, and generating remediation recommendations through an automated workflow.
 
-The idea behind ASTRA is simple: instead of managing applications with scattered spreadsheets or manual tracking, everything should be connected in a single platform where projects, applications, quality assessments, findings, and recommendations can be managed together.
-
-This project is being developed incrementally, with each phase adding new capabilities such as automation, governance, reporting, and engineering intelligence.
+> Built on ServiceNow App Engine Studio / Studio as a practical enterprise-governance engineering project.
 
 ---
 
-## Why I built this
+## 🎯 Problem Statement
 
-While preparing for the ServiceNow Certified Application Developer (CAD) certification, I wanted to go beyond certification and build something that reflects how ServiceNow is actually used in enterprise environments.
+Enterprise applications need continuous governance across security, performance, configuration, maintainability, and development best practices. In many environments, assessment results are scattered across spreadsheets, tickets, and manual reviews.
 
-Rather than creating another Employee Management or Library Management application, I wanted to build something that demonstrates application design, relational data modeling, automation, security, and governance.
+ASTRA brings the governance lifecycle into one connected ServiceNow application:
 
-ASTRA is my attempt to solve a realistic enterprise problem while improving my ServiceNow development skills.
-
----
-
-## Current Features
-
-### Scoped Application
-
-- Built using App Engine Studio
-- Custom scoped application
-- Role-based access (Admin and User)
-
-### Data Model
-
-The application currently consists of five core tables:
-
-- Project
-- Application
-- Quality Scan
-- Finding
-- Recommendation
-
-These tables are connected using reference relationships to represent a complete governance workflow.
-
-```
+```text
 Project
-   │
-   └── Application
-            │
-            └── Quality Scan
-                     │
-                     └── Finding
-                              │
-                              └── Recommendation
+   ↓
+Application
+   ↓
+Quality Scan
+   ↓
+Findings
+   ↓
+Recommendations
 ```
 
-### Current Capabilities
-
-- Create and manage enterprise projects
-- Register applications under projects
-- Record quality assessment results
-- Track findings discovered during assessments
-- Store recommendations for improvement
-- Navigate records using related lists
-- Source control integration with GitHub
+The goal is to make application quality **structured, traceable, repeatable, and actionable**.
 
 ---
 
-## Technology Used
+## 🚀 Current Capabilities
 
-- ServiceNow App Engine Studio
-- ServiceNow Studio
-- Scoped Applications
-- Custom Tables
-- Reference Fields
-- Choice Fields
-- Related Lists
+### 1. Enterprise Governance Data Model
+
+ASTRA contains five core custom tables:
+
+| Table | Purpose |
+|---|---|
+| **Project** | Groups enterprise applications into projects |
+| **Application** | Registers applications and associates them with projects |
+| **Quality Scan** | Stores governance assessment results and overall score |
+| **Finding** | Stores governance issues identified during a scan |
+| **Recommendation** | Stores remediation actions linked to findings |
+
+Reference relationships provide end-to-end traceability from a project to its recommended remediation.
+
+### 2. Automated Quality Scan Creation
+
+When a new Application is created, the **Create Initial Quality Scan** Flow automatically creates its initial Quality Scan.
+
+The scan date is populated dynamically from the Flow trigger rather than using a hardcoded timestamp.
+
+### 3. Quality Scan Engine
+
+The `QualityScanEngine` Script Include executes the governance assessment server-side.
+
+It:
+
+- Retrieves the Quality Scan record
+- Evaluates governance criteria
+- Calculates a deterministic weighted governance score
+- Stores the overall score
+- Creates findings across governance categories
+- Prevents duplicate findings for the same scan
+- Marks the scan as `Completed` or `Failed`
+- Logs execution failures through ServiceNow server-side logging
+
+Current governance categories:
+
+- **Security** — 30%
+- **Performance** — 20%
+- **Configuration** — 15%
+- **Maintainability** — 20%
+- **Best Practice** — 15%
+
+The scoring approach is intentionally deterministic and reproducible so the same application metadata produces a predictable result.
+
+### 4. Recommendation Engine
+
+The `RecommendationEngine` Script Include converts findings into actionable recommendations.
+
+It:
+
+- Reads findings belonging to a Quality Scan
+- Prevents duplicate recommendations for the same finding
+- Generates category-specific remediation guidance
+- Maps finding severity to recommendation priority
+- Links every recommendation back to its source finding
+- Creates recommendations with an initial `Pending` status
+
+### 5. End-to-End Flow Automation
+
+The primary Flow is:
+
+```text
+Application Created
+       ↓
+Create Quality Scan Record
+       ↓
+Run Quality Scan Engine
+       ↓
+Generate Recommendations
+```
+
+This allows the governance assessment lifecycle to execute automatically after application registration.
+
+### 6. Executive Quality Dashboard
+
+ASTRA includes a **Quality Intelligence Dashboard** with KPI-style metrics for:
+
+- Applications
+- Open Findings
+- Critical Findings
+- Overall Quality Score
+- Open Recommendations
+
+The dashboard provides an executive-level view of the current governance state of the application portfolio.
+
+---
+
+## 🧠 Server-Side Architecture
+
+ASTRA separates orchestration from governance logic:
+
+```text
+ServiceNow Flow Designer
+        │
+        ├── Create Quality Scan
+        │
+        ├── Run Quality Scan Engine Action
+        │          │
+        │          └── QualityScanEngine
+        │
+        └── Generate Recommendations Action
+                   │
+                   └── RecommendationEngine
+```
+
+### Why this architecture?
+
+- **Flow Designer** handles process orchestration.
+- **Scripted Actions** provide a clean Flow-to-server-code boundary.
+- **Script Includes** encapsulate reusable governance logic.
+- **Custom tables** persist governance state and maintain relationships.
+- **Related lists** provide record-level traceability.
+- **Dashboard components** expose portfolio-level metrics.
+
+This keeps business logic out of the Flow where possible and makes the engines independently testable and reusable.
+
+---
+
+## 🔐 Security & Platform Design
+
+ASTRA is implemented as a custom scoped application and uses ServiceNow platform security concepts including:
+
+- Scoped application architecture
+- Application roles
 - Access Controls (ACLs)
-- GitHub Source Control
+- Reference relationships
+- Choice fields
+- Server-side GlideRecord operations
+
+The application is designed around ServiceNow-native configuration and scripting rather than an external application stack.
 
 ---
 
-## Project Status
+## 🧪 Verified End-to-End Test
 
-**Current Version:** 1.0
+A controlled regression test was successfully completed after the governance engine upgrade.
 
-Phase 1 has been completed.
+Example successful execution:
 
-Completed work includes:
+```text
+Application Created
+        ↓
+Quality Scan automatically created
+        ↓
+Overall Score = 100
+        ↓
+Status = Completed
+        ↓
+5 Findings created
+        ↓
+5 Recommendations generated
+```
 
-- Application foundation
-- Data model
-- Table relationships
-- Sample enterprise data
-- Related list navigation
-- GitHub integration
+The Quality Scan also received a dynamically populated scan timestamp matching the application creation workflow.
 
-The next phase will focus on automation, dashboards, business rules, and application intelligence.
+Duplicate-protection behavior has also been tested for findings and recommendations so rerunning the relevant logic does not create duplicate records for the same scan/finding.
 
 ---
 
-## Future Improvements
+## 🛠️ Technology Stack
 
-Some of the features planned for future versions include:
+- **Platform:** ServiceNow
+- **Application Development:** App Engine Studio, ServiceNow Studio
+- **Automation:** Flow Designer
+- **Server-side scripting:** JavaScript / ServiceNow Script Includes
+- **Database:** ServiceNow custom tables
+- **Security:** ServiceNow ACLs and application roles
+- **Reporting:** ServiceNow UI Builder / dashboard components
+- **Source Control:** GitHub
 
-- Flow Designer automation
-- Business Rules
-- Scheduled governance jobs
-- Executive dashboards
-- Quality scoring
-- Governance insights
+---
+
+## 📂 Repository Structure
+
+The repository contains the ServiceNow application export and supporting project documentation.
+
+```text
+astra-enterprise-governance-platform/
+│
+├── 864d54b02fee43104046f3807fa4e33f/
+│   ├── sys_app_*.xml
+│   ├── dictionary/
+│   ├── update/
+│   ├── author_elective_update/
+│   └── checksum
+│
+└── README.md
+```
+
+> **Note:** The live ServiceNow PDI is the source of truth for the latest application configuration. The repository contains the ServiceNow application export maintained through source control.
+
+---
+
+## 📈 Project Evolution
+
+ASTRA was developed incrementally:
+
+1. Application foundation
+2. Relational governance data model
+3. Reference relationships and related lists
+4. Security and application roles
+5. Automated Quality Scan creation
+6. Server-side Quality Scan Engine
+7. Automated Finding generation
+8. Recommendation Engine
+9. End-to-end Flow orchestration
+10. Quality Intelligence Dashboard
+11. Deterministic governance scoring and regression validation
+
+The project evolved from a basic ServiceNow data model into a working governance workflow with server-side engineering and executive reporting.
+
+---
+
+## 🔮 Future Enhancements
+
+Potential next iterations include:
+
+- Configurable governance-rule records instead of hardcoded assessment rules
+- More granular technical governance checks
+- Scheduled portfolio-wide governance scans
 - Technical debt tracking
-- AI-assisted recommendations
+- Trend analysis across historical scans
+- Approval/remediation workflows
+- Integration with external engineering or code-quality systems
+- AI-assisted finding analysis and recommendation generation
+
+These are intentionally future enhancements; the current version focuses on a reliable ServiceNow-native governance workflow.
 
 ---
 
-## Learning Outcomes
+## 🎓 Learning Outcomes
 
-This project has helped me gain practical experience with:
+Building ASTRA provided practical experience with:
 
-- Designing relational data models
-- Working with scoped applications
-- Configuring security
-- Managing reference relationships
-- Using ServiceNow Studio
-- Integrating applications with GitHub
-- Building applications using App Engine Studio
+- ServiceNow scoped application development
+- Relational data modeling
+- Reference fields and related lists
+- Flow Designer automation
+- Scripted Actions
+- Script Includes and server-side JavaScript
+- GlideRecord
+- Business Rules and execution control
+- ACLs and application security
+- Deterministic scoring logic
+- Duplicate-prevention patterns
+- UI Builder/dashboard configuration
+- GitHub source control
+- End-to-end ServiceNow testing and troubleshooting
 
 ---
 
-## Author
+## 👩‍💻 Author
 
 **Tejeshwini Walikar**
 
 - ServiceNow Certified System Administrator (CSA)
 - ServiceNow Certified Application Developer (CAD)
-- B.Tech – Artificial Intelligence and Robotics
+- B.Tech — Artificial Intelligence & Robotics
 
-This repository is an active learning project and will continue to evolve as new features are implemented.
+ASTRA is a practical engineering project demonstrating how ServiceNow can be used to build an enterprise application governance platform rather than a simple CRUD application.
