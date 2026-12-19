@@ -79,12 +79,12 @@ sequenceDiagram
       BR->>RE: generateForFinding(findingId)
       RE->>RE: Select category guidance
       RE->>RE: Apply severity urgency text
-      RE->>RE: Insert Recommendation
+      RE->>Recs: Insert Recommendation
     end
     Analytics->>Scan: Aggregate scan scores
     Analytics->>App: Count applications
     Analytics->>RE: Aggregate recommendation records
-    Analytics->>BR: Aggregate finding records
+    Analytics->>Findings: Aggregate finding records\n    Analytics->>Recs: Aggregate recommendation records
 ```
 
 ## 4. Data model and references
