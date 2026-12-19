@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="par_dashboard_widget">
+    <par_dashboard_widget action="DELETE">
+        <canvas display_value="">8b781f7093915310d7e97d1efaba1047</canvas>
+        <component display_value="Vertical bar">23051643b7e03010097cb81cde11a910</component>
+        <component_props>{"configVersion":"23.0.0-ci-SNAPSHOT","chartVariation":"stacked","yAxisPosition":"bottom","yAxisShowGrid":true,"xAxisWrapLabels":false,"xAxisMaxLabelSize":100,"showClosestSeriesOnHover":true,"xAxisTruncationType":"end","yAxisStyle":"clean","showLegend":true,"showLegendValue":false,"legendPosition":"bottom","legendHorizontalAlignment":"center","legendExpandToFit":false,"showDataLabels":false,"dataLabelPosition":"middle","showStackedValues":"none","showOverlappingLabels":false,"showPercentageOfTotalInTooltip":true,"yAxisHidden":false,"xAxisHidden":false,"colorConfig":{"type":"default"},"newReporting":false,"enableAddZerosAtApi":true,"additionalGroupByConfig":[],"dataSources":[{"isDatabaseView":false,"allowRealTime":true,"label":"Finding","sourceType":"table","tableOrViewName":"x_2187956_astra_finding","preferredVisualizations":["d24d53f60350de7a652caf3188a46ed2"],"id":"dGFibGV4XzIxODc5NTZfYXN0cmFfZmluZGluZzE3OTc2ODM5NTExMzM=","dataCategories":["trend","group","simple"]}],"showHeader":true,"showTotalAggregate":false,"showSubAggregate":false,"showFirstGroupAggregate":false,"showSecondGroupAggregate":false,"hideMatrixAggregate":false,"lineClamp":1,"headerTitleAlignment":"start","wrapTitle":false,"showLoadingIndicator":false,"showHeaderSeparator":false,"contextMenuActions":[],"headerTitle":"Findings by Severity","headingLevel":2,"showBorder":true,"bareBorder":false,"telemetry":null,"showDataPassthrough":false,"showAdditionalGroupBySelector":false,"allowAdditionalGroupByPerMetric":false,"metrics":[{"dataSource":"dGFibGV4XzIxODc5NTZfYXN0cmFfZmluZGluZzE3OTc2ODM5NTExMzM=","id":"ZEdGaWJHVjRYekl4T0RjNU5UWmZZWE4wY21GZlptbHVaR2x1WnpFM09UYzJPRE01TlRFeE16TT0xNzk3NjgzOTU0MTEw","aggregateFunction":"COUNT","numberFormat":{"customFormat":false},"axisId":"primary"}],"groupBy":[{"groupBy":[{"dataSource":"dGFibGV4XzIxODc5NTZfYXN0cmFfZmluZGluZzE3OTc2ODM5NTExMzM=","groupByField":"severity","isRange":false,"isChoice":true,"isPaBucket":false}],"maxNumberOfGroups":10,"numberOfGroupsBasedOn":"NO_OF_GROUP_BASED_ON_PER_METRIC","showOthers":false,"disableRanges":false}],"filterPerMetric":[],"sortBy":"value","sortByOrder":"desc","trendBy":null,"showChange":false,"showChangePercentage":false,"showTarget":false,"showForecast":false,"showForecastRange":false,"showTrend":false,"showConfidenceBand":false,"showGapPercentage":false,"showSparkline":false,"showMetricLabel":false,"showThreshold":false,"showComment":false,"followFilters":true,"showFilterIcon":true,"enableRealTimeUpdate":false,"enableDrilldown":true,"enableClickAndStay":false,"showDataTable":false,"enableCustomEmptyState":false,"componentId":"5ocue9k1","emptyStateIllustration":"no-data","emptyStateHeading":"No data available.","emptyStateHeadingLevel":3,"emptyStateContent":"There are no scores available for the selected criteria. Contact your admin for more info.","emptyStateAlignment":"vertical-centered","refreshFrequency":null,"hideDevSettings":false,"configPropModifiers":{},"filterConfigurations":"@state.parFilters","showMaximumRange":false,"allowChangeDateRange":false,"showDateRangeByDefault":false,"applyDateRange":false,"numberOfPeriods":3,"showAbsolutePeriod":false,"autoAggregatePeriods":false,"scoreType":null,"showChangeFrom":"previous","useCurrentDateForEnd":false,"period":"M","useDataCache":false,"cacheExpirationTime":0,"showCacheTime":true,"dateFormat":"default","showRefresh":true,"showExportOptions":true,"showFilterAsSeparateSeries":false,"userInfo":"@context.session.user","colors":{}}</component_props>
+        <h>12</h>
+        <name/>
+        <required_translations>[{"comment":"","message":"Finding","code":"PAR_DASHBOARD.8b781f7093915310d7e97d1efaba1047.c6ff5ffc93915310d7e97d1efaba106d"},{"comment":"","message":"Findings by Severity","code":"PAR_DASHBOARD.8b781f7093915310d7e97d1efaba1047.c6ff5ffc93915310d7e97d1efaba106d"},{"comment":"","message":"No data available.","code":"PAR_DASHBOARD.8b781f7093915310d7e97d1efaba1047.c6ff5ffc93915310d7e97d1efaba106d"},{"comment":"","message":"There are no scores available for the selected criteria. Contact your admin for more info.","code":"PAR_DASHBOARD.8b781f7093915310d7e97d1efaba1047.c6ff5ffc93915310d7e97d1efaba106d"}]</required_translations>
+        <stored_component/>
+        <sys_class_name>par_dashboard_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-19 12:55:54</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>c6ff5ffc93915310d7e97d1efaba106d</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package display_value="Astra" source="x_2187956_astra">864d54b02fee43104046f3807fa4e33f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Astra">864d54b02fee43104046f3807fa4e33f</sys_scope>
+        <sys_update_name>par_dashboard_widget_c6ff5ffc93915310d7e97d1efaba106d</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-19 12:55:54</sys_updated_on>
+        <visualization/>
+        <w>12</w>
+        <widget_props>{"filterPerMetric":[],"refreshFrequency":null,"headerTitle":"Findings by Severity"}</widget_props>
+        <x>24</x>
+        <y>0</y>
+    </par_dashboard_widget>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Astra">864d54b02fee43104046f3807fa4e33f</application>
+        <file_path/>
+        <instance_id>192ac5b4fb99575c1feef633beefdc90</instance_id>
+        <instance_name>dev531744</instance_name>
+        <name>par_dashboard_widget_c6ff5ffc93915310d7e97d1efaba106d</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="par_dashboard_widget"><par_dashboard_widget action="INSERT_OR_UPDATE"><canvas display_value="">8b781f7093915310d7e97d1efaba1047</canvas><component display_value="Vertical bar">23051643b7e03010097cb81cde11a910</component><component_props>{"configVersion":"23.0.0-ci-SNAPSHOT","chartVariation":"stacked","yAxisPosition":"bottom","yAxisShowGrid":true,"xAxisWrapLabels":false,"xAxisMaxLabelSize":100,"showClosestSeriesOnHover":true,"xAxisTruncationType":"end","yAxisStyle":"clean","showLegend":true,"showLegendValue":false,"legendPosition":"bottom","legendHorizontalAlignment":"center","legendExpandToFit":false,"showDataLabels":false,"dataLabelPosition":"middle","showStackedValues":"none","showOverlappingLabels":false,"showPercentageOfTotalInTooltip":true,"yAxisHidden":false,"xAxisHidden":false,"colorConfig":{"type":"default"},"newReporting":false,"enableAddZerosAtApi":true,"additionalGroupByConfig":[],"dataSources":[{"isDatabaseView":false,"allowRealTime":true,"label":"Finding","sourceType":"table","tableOrViewName":"x_2187956_astra_finding","preferredVisualizations":["d24d53f60350de7a652caf3188a46ed2"],"id":"dGFibGV4XzIxODc5NTZfYXN0cmFfZmluZGluZzE3OTc2ODM5NTExMzM=","dataCategories":["trend","group","simple"]}],"showHeader":true,"showTotalAggregate":false,"showSubAggregate":false,"showFirstGroupAggregate":false,"showSecondGroupAggregate":false,"hideMatrixAggregate":false,"lineClamp":1,"headerTitleAlignment":"start","wrapTitle":false,"showLoadingIndicator":false,"showHeaderSeparator":false,"contextMenuActions":[],"headerTitle":"Findings by Severity","headingLevel":2,"showBorder":true,"bareBorder":false,"telemetry":null,"showDataPassthrough":false,"showAdditionalGroupBySelector":false,"allowAdditionalGroupByPerMetric":false,"metrics":[{"dataSource":"dGFibGV4XzIxODc5NTZfYXN0cmFfZmluZGluZzE3OTc2ODM5NTExMzM=","id":"ZEdGaWJHVjRYekl4T0RjNU5UWmZZWE4wY21GZlptbHVaR2x1WnpFM09UYzJPRE01TlRFeE16TT0xNzk3NjgzOTU0MTEw","aggregateFunction":"COUNT","numberFormat":{"customFormat":false},"axisId":"primary"}],"groupBy":[{"groupBy":[{"dataSource":"dGFibGV4XzIxODc5NTZfYXN0cmFfZmluZGluZzE3OTc2ODM5NTExMzM=","groupByField":"severity","isRange":false,"isChoice":true,"isPaBucket":false}],"maxNumberOfGroups":10,"numberOfGroupsBasedOn":"NO_OF_GROUP_BASED_ON_PER_METRIC","showOthers":false,"disableRanges":false}],"filterPerMetric":[],"sortBy":"value","sortByOrder":"desc","trendBy":null,"showChange":false,"showChangePercentage":false,"showTarget":false,"showForecast":false,"showForecastRange":false,"showTrend":false,"showConfidenceBand":false,"showGapPercentage":false,"showSparkline":false,"showMetricLabel":false,"showThreshold":false,"showComment":false,"followFilters":true,"showFilterIcon":true,"enableRealTimeUpdate":false,"enableDrilldown":true,"enableClickAndStay":false,"showDataTable":false,"enableCustomEmptyState":false,"componentId":"5ocue9k1","emptyStateIllustration":"no-data","emptyStateHeading":"No data available.","emptyStateHeadingLevel":3,"emptyStateContent":"There are no scores available for the selected criteria. Contact your admin for more info.","emptyStateAlignment":"vertical-centered","refreshFrequency":null,"hideDevSettings":false,"configPropModifiers":{},"filterConfigurations":"@state.parFilters","showMaximumRange":false,"allowChangeDateRange":false,"showDateRangeByDefault":false,"applyDateRange":false,"numberOfPeriods":3,"showAbsolutePeriod":false,"autoAggregatePeriods":false,"scoreType":null,"showChangeFrom":"previous","useCurrentDateForEnd":false,"period":"M","useDataCache":false,"cacheExpirationTime":0,"showCacheTime":true,"dateFormat":"default","showRefresh":true,"showExportOptions":true,"showFilterAsSeparateSeries":false,"userInfo":"@context.session.user","colors":{}}</component_props><h>12</h><name/><required_translations>[{"comment":"","message":"Finding","code":"PAR_DASHBOARD.8b781f7093915310d7e97d1efaba1047.c6ff5ffc93915310d7e97d1efaba106d"},{"comment":"","message":"Findings by Severity","code":"PAR_DASHBOARD.8b781f7093915310d7e97d1efaba1047.c6ff5ffc93915310d7e97d1efaba106d"},{"comment":"","message":"No data available.","code":"PAR_DASHBOARD.8b781f7093915310d7e97d1efaba1047.c6ff5ffc93915310d7e97d1efaba106d"},{"comment":"","message":"There are no scores available for the selected criteria. Contact your admin for more info.","code":"PAR_DASHBOARD.8b781f7093915310d7e97d1efaba1047.c6ff5ffc93915310d7e97d1efaba106d"}]</required_translations><stored_component/><sys_class_name>par_dashboard_widget</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-19 12:55:54</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>c6ff5ffc93915310d7e97d1efaba106d</sys_id><sys_mod_count>0</sys_mod_count><sys_name/><sys_overrides/><sys_package display_value="Astra" source="x_2187956_astra">864d54b02fee43104046f3807fa4e33f</sys_package><sys_policy/><sys_scope display_value="Astra">864d54b02fee43104046f3807fa4e33f</sys_scope><sys_update_name>par_dashboard_widget_c6ff5ffc93915310d7e97d1efaba106d</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-19 12:55:54</sys_updated_on><visualization/><w>12</w><widget_props>{"filterPerMetric":[],"refreshFrequency":null,"headerTitle":"Findings by Severity"}</widget_props><x>24</x><y>0</y></par_dashboard_widget></record_update>]]></payload>
+        <payload_hash>-1959254135</payload_hash>
+        <record_name/>
+        <reverted_from/>
+        <source>e2ba7ef0939d1310d7e97d1efaba10fc</source>
+        <source_table>sys_update_set</source_table>
+        <state>current</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-19 12:55:54</sys_created_on>
+        <sys_id>c2ff5ffc93915310d7e97d1efaba1071</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a28e5f85260000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-19 12:55:54</sys_updated_on>
+        <type>PAR Dashboard Widget</type>
+        <update_guid>82ff5ffc17915310a1cd01b9a28d3770</update_guid>
+        <update_guid_history>82ff5ffc17915310a1cd01b9a28d3770:-1959254135</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="">4a506f3093d15310d7e97d1efaba102c</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-19 12:57:32</sys_created_on>
+        <sys_db_object display_value="" name="par_dashboard_widget">par_dashboard_widget</sys_db_object>
+        <sys_id>0a2edb48961140b79d87ee16a8c25249</sys_id>
+        <sys_metadata>c6ff5ffc93915310d7e97d1efaba106d</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package display_value="Astra" source="x_2187956_astra">864d54b02fee43104046f3807fa4e33f</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Astra">864d54b02fee43104046f3807fa4e33f</sys_scope>
+        <sys_scope_delete display_value="">1cf0920583aa481ea8b08e95dcd91ae9</sys_scope_delete>
+        <sys_update_name>par_dashboard_widget_c6ff5ffc93915310d7e97d1efaba106d</sys_update_name>
+        <sys_update_version display_value="par_dashboard_widget_c6ff5ffc93915310d7e97d1efaba106d">c2ff5ffc93915310d7e97d1efaba1071</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-19 12:57:32</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

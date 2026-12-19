@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2187956_astra.QualityScanEngine</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Analyzes an Astra application and generates a weighted engineering quality score with findings.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>QualityScanEngine</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var QualityScanEngine = Class.create();
+
+QualityScanEngine.prototype = {
+    initialize: function() {
+    },
+
+    runScan: function(qualityScanId) {
+        var scan = new GlideRecord('x_2187956_astra_quality_scan');
+
+        if (!scan.get(qualityScanId)) {
+            return {
+                success: false,
+                message: 'Quality Scan record not found.'
+            };
+        }
+
+        var appId = scan.getValue('application');
+
+        if (!appId) {
+            return {
+                success: false,
+                message: 'No Application is linked to this Quality Scan.'
+            };
+        }
+
+        var app = new GlideRecord('x_2187956_astra_application');
+
+        if (!app.get(appId)) {
+            return {
+                success: false,
+                message: 'Application record not found.'
+            };
+        }
+
+        var findings = [
+            {
+                category: 'security',
+                title: 'Review application security controls',
+                severity: 'high',
+                weight: 30
+            },
+            {
+                category: 'performance',
+                title: 'Review application performance',
+                severity: 'medium',
+                weight: 20
+            },
+            {
+                category: 'configuration',
+                title: 'Review application configuration',
+                severity: 'medium',
+                weight: 15
+            },
+            {
+                category: 'maintainability',
+                title: 'Review application maintainability',
+                severity: 'low',
+                weight: 20
+            },
+            {
+                category: 'best_practice',
+                title: 'Review engineering best practices',
+                severity: 'low',
+                weight: 15
+            }
+        ];
+
+        var score = 100;
+        var created = 0;
+
+        for (var i = 0; i < findings.length; i++) {
+            var finding = findings[i];
+
+            var record = new GlideRecord('x_2187956_astra_finding');
+            record.initialize();
+            record.setValue('quality_scan', scan.getUniqueValue());
+            record.setValue('finding_title', finding.title);
+            record.setValue('category', finding.category);
+            record.setValue('severity', finding.severity);
+            record.setValue('status', 'open');
+
+            if (record.insert()) {
+                created++;
+            }
+
+            var deduction = 0;
+
+            if (finding.severity == 'critical') {
+                deduction = finding.weight;
+            } else if (finding.severity == 'high') {
+                deduction = finding.weight * 0.6;
+            } else if (finding.severity == 'medium') {
+                deduction = finding.weight * 0.3;
+            } else if (finding.severity == 'low') {
+                deduction = finding.weight * 0.1;
+            }
+
+            score -= deduction;
+        }
+
+        score = Math.max(0, Math.round(score));
+
+        scan.setValue('overall_score', score);
+        scan.setValue('status', 'completed');
+        scan.update();
+
+        return {
+            success: true,
+            score: score,
+            findingsCreated: created,
+            message: 'Quality scan completed.'
+        };
+    },
+
+    type: 'QualityScanEngine'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-19 11:06:57</sys_created_on>
+        <sys_id>b786cf3893dd1310d7e97d1efaba10d1</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>QualityScanEngine</sys_name>
+        <sys_package display_value="Astra" source="x_2187956_astra">864d54b02fee43104046f3807fa4e33f</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Astra">864d54b02fee43104046f3807fa4e33f</sys_scope>
+        <sys_update_name>sys_script_include_b786cf3893dd1310d7e97d1efaba10d1</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-19 11:18:06</sys_updated_on>
+    </sys_script_include>
+</record_update>

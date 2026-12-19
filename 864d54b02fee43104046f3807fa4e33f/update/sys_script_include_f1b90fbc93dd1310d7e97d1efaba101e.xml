@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_2187956_astra.RecommendationEngine</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>RecommendationEngine</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[
+var RecommendationEngine = Class.create();
+
+RecommendationEngine.prototype = {
+    initialize: function() {
+    },
+
+    generateForFinding: function(findingId) {
+        var finding = new GlideRecord('x_2187956_astra_finding');
+
+        if (!finding.get(findingId)) {
+            return {
+                success: false,
+                message: 'Finding record not found.'
+            };
+        }
+
+        var category = finding.getValue('category');
+        var severity = finding.getValue('severity');
+
+        var recommendation = '';
+
+        if (category == 'security') {
+            recommendation = 'Review access controls, permissions, input validation, and security configurations.';
+        } else if (category == 'performance') {
+            recommendation = 'Optimize database queries, processing overhead, and application response times.';
+        } else if (category == 'configuration') {
+            recommendation = 'Review application properties, system settings, and configuration consistency.';
+        } else if (category == 'maintainability') {
+            recommendation = 'Improve code readability, modularity, documentation, and maintainability.';
+        } else if (category == 'best_practice') {
+            recommendation = 'Follow ServiceNow development standards and engineering best practices.';
+        } else {
+            recommendation = 'Review the finding and follow engineering best practices.';
+        }
+
+        if (severity == 'critical' || severity == 'high') {
+            recommendation += ' Prioritize this issue for immediate remediation.';
+        }
+
+        var rec = new GlideRecord('x_2187956_astra_recommendation');
+        rec.initialize();
+
+        rec.setValue('finding', finding.getUniqueValue());
+        rec.setValue('recommendation_title', recommendation);
+        rec.setValue('priority', severity);
+        rec.setValue('status', 'open');
+
+        var recId = rec.insert();
+
+        if (!recId) {
+            return {
+                success: false,
+                message: 'Failed to create recommendation.'
+            };
+        }
+
+        return {
+            success: true,
+            recommendationId: recId.toString(),
+            message: 'Recommendation created successfully.'
+        };
+    },
+
+    type: 'RecommendationEngine'
+};
+]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-19 11:19:34</sys_created_on>
+        <sys_id>f1b90fbc93dd1310d7e97d1efaba101e</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>RecommendationEngine</sys_name>
+        <sys_package display_value="Astra" source="x_2187956_astra">864d54b02fee43104046f3807fa4e33f</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Astra">864d54b02fee43104046f3807fa4e33f</sys_scope>
+        <sys_update_name>sys_script_include_f1b90fbc93dd1310d7e97d1efaba101e</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-19 11:24:29</sys_updated_on>
+    </sys_script_include>
+</record_update>
